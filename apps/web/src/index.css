@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    /* Forest/Teal Green - Light Mode */
+    --primary: 165 100% 18%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 165 20% 96%;
+    --secondary-foreground: 165 100% 18%;
+    --accent: 165 100% 18%;
+    --accent-foreground: 0 0% 100%;
+    --ring: 165 100% 18%;
+    
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --radius: 0.75rem;
+
+    /* Custom Header Color (Old Dark Green) */
+    --header-bg: 160 90% 19%;
+    --header-fg: 0 0% 100%;
+
+    /* Eye-friendly Header Card Color (Bright Teal/Mint) */
+    --header-card-bg: 173 80% 35%;
+    --header-card-fg: 0 0% 100%;
+
+    /* Colorful Statistics Cards */
+    --stat-card-1-bg: 142 71% 40%; /* Emerald */
+    --stat-card-2-bg: 199 89% 45%; /* Sky Blue */
+    --stat-card-3-bg: 32 95% 44%;  /* Amber/Orange */
+    --stat-card-4-bg: 293 69% 48%; /* Fuchsia/Purple */
+
+    /* Filter & Search specific tokens */
+    --filter-bg: 210 40% 98%;
+    --filter-border: 214.3 31.8% 91.4%;
+    
+    /* Blog Compact Spacing */
+    --blog-compact-thumb: 120px;
+
+    /* Blog Typography Tokens */
+    --blog-text: 222 47% 20%;
+    --blog-heading: 222 47% 11%;
+    --blog-accent: 165 100% 18%;
+    --line-height-relaxed: 1.8;
+    --line-height-loose: 2;
+
+    /* Endemic Badge Tokens - Light */
+    --endemic-bg: 43 96% 85%;
+    --endemic-text: 43 96% 25%;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+    
+    /* Forest/Teal Green - Dark Mode */
+    --primary: 165 60% 50%;
+    --primary-foreground: 165 100% 10%;
+    --secondary: 165 30% 15%;
+    --secondary-foreground: 165 20% 90%;
+    --accent: 165 60% 50%;
+    --accent-foreground: 165 100% 10%;
+    --ring: 165 60% 50%;
+    
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+
+    /* Custom Header Color (Old Dark Green) */
+    --header-bg: 160 90% 19%;
+    --header-fg: 0 0% 100%;
+
+    /* Eye-friendly Header Card Color (Bright Teal/Mint) */
+    --header-card-bg: 173 80% 25%;
+    --header-card-fg: 0 0% 100%;
+
+    /* Colorful Statistics Cards */
+    --stat-card-1-bg: 142 71% 30%;
+    --stat-card-2-bg: 199 89% 35%;
+    --stat-card-3-bg: 32 95% 35%;
+    --stat-card-4-bg: 293 69% 38%;
+
+    /* Filter & Search specific tokens */
+    --filter-bg: 222 47% 13%;
+    --filter-border: 217.2 32.6% 17.5%;
+    
+    /* Blog Compact Spacing */
+    --blog-compact-thumb: 120px;
+
+    /* Blog Typography Tokens */
+    --blog-text: 210 40% 90%;
+    --blog-heading: 210 40% 98%;
+    --blog-accent: 165 60% 50%;
+
+    /* Endemic Badge Tokens - Dark */
+    --endemic-bg: 43 96% 20%;
+    --endemic-text: 43 96% 75%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Existing utilities */
+  .related-images-grid { @apply grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mt-6; }
+  .photo-grid-item { @apply relative aspect-square overflow-hidden rounded-xl border bg-black/10 dark:bg-white/5 cursor-pointer transition-all duration-300; }
+  .photo-grid-item img { @apply w-full h-full object-cover transition-transform duration-500 ease-out; }
+  .photo-grid-item:hover img { @apply scale-110; }
+  .photo-grid-item::after { content: ''; @apply absolute inset-0 bg-black/0 transition-colors duration-300 pointer-events-none; }
+  .photo-grid-item:hover::after { @apply bg-black/10; }
+  .hero-gradient-overlay { @apply absolute inset-0 bg-gradient-to-b from-background/95 via-background/80 to-background/95; }
+  .filter-bar-container { @apply bg-[hsl(var(--filter-bg))] border border-[hsl(var(--filter-border))] rounded-xl p-4 shadow-sm transition-all duration-300; }
+  .empty-state-container { @apply flex flex-col items-center justify-center py-16 px-4 text-center bg-muted/30 rounded-2xl border border-dashed border-border; }
+
+  /* Endemic Badge Utility */
+  .badge-endemic {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-bold shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-0.5;
+    background-color: hsl(var(--endemic-bg));
+    color: hsl(var(--endemic-text));
+    border: 1px solid color-mix(in srgb, hsl(var(--endemic-text)) 20%, transparent);
+  }
+
+  /* Two Column Layout Utilities */
+  .two-column-layout {
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start w-full;
+  }
+
+  /* Compact Card Utilities */
+  .compact-card-transition {
+    @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg border-border/50 bg-card;
+  }
+  .blog-card-compact {
+    @apply flex flex-row overflow-hidden hover:bg-muted/30 transition-colors rounded-xl border border-border/50 bg-card hover:shadow-md;
+  }
+  .compact-image-wrapper {
+    @apply relative overflow-hidden bg-muted shrink-0 w-full;
+  }
+  .compact-image-wrapper img {
+    @apply w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105;
+  }
+
+  /* Responsive compact image sizing */
+  @media (min-width: 640px) {
+    .blog-card-compact .compact-image-wrapper {
+      @apply w-[140px] h-[140px];
+    }
+  }
+  @media (max-width: 639px) {
+    .blog-card-compact .compact-image-wrapper {
+      @apply w-[120px] h-[120px];
+    }
+  }
+
+  /* Blog Typography & Content Styling */
+  .blog-content {
+    @apply text-[hsl(var(--blog-text))] max-w-[65ch] mx-auto w-full;
+    line-height: var(--line-height-relaxed);
+  }
+  .blog-content p {
+    @apply mb-6 text-lg text-justify leading-[1.8];
+  }
+  .blog-content h1 {
+    @apply text-4xl md:text-5xl font-bold mt-12 mb-6 text-[hsl(var(--blog-heading))] tracking-tight text-balance;
+  }
+  .blog-content h2 {
+    @apply text-3xl md:text-4xl font-semibold mt-10 mb-5 text-[hsl(var(--blog-heading))] tracking-tight text-balance;
+  }
+  .blog-content h3 {
+    @apply text-2xl md:text-3xl font-semibold mt-8 mb-4 text-[hsl(var(--blog-heading))] text-balance;
+  }
+  .blog-content ul, .blog-content ol {
+    @apply mb-6 ml-6 pl-2 text-lg;
+  }
+  .blog-content ul {
+    @apply list-disc;
+  }
+  .blog-content ol {
+    @apply list-decimal;
+  }
+  .blog-content li {
+    @apply mb-2;
+  }
+  .blog-content blockquote {
+    @apply border-l-4 border-[hsl(var(--blog-accent))] pl-4 py-2 italic text-xl my-8 text-muted-foreground bg-muted/50 rounded-r-lg;
+  }
+  .blog-content img {
+    @apply rounded-xl w-full h-auto my-8 shadow-md object-cover max-w-full;
+  }
+  .blog-content a {
+    @apply text-[hsl(var(--blog-accent))] underline underline-offset-4 decoration-[hsl(var(--blog-accent))]/30 hover:decoration-[hsl(var(--blog-accent))] transition-all;
+  }
+  .blog-content strong {
+    @apply font-semibold text-[hsl(var(--blog-heading))];
+  }
+  .blog-content code {
+    @apply bg-muted text-foreground px-1.5 py-0.5 rounded-md font-mono text-sm;
+  }
+  .blog-content pre {
+    @apply bg-[#1e1e1e] text-[#d4d4d4] p-4 rounded-xl overflow-x-auto my-6 font-mono text-sm leading-relaxed;
+  }
+  .blog-content pre code {
+    @apply bg-transparent text-inherit p-0 rounded-none;
+  }
+
+  /* TipTap Editor Styles */
+  .ProseMirror {
+    @apply outline-none min-h-[400px] p-4;
+  }
+  .ProseMirror p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    @apply text-muted-foreground float-left h-0 pointer-events-none;
+  }
+
+  /* Auth Form Utilities */
+  .auth-container {
+    @apply w-full max-w-md mx-auto p-6 sm:p-8 bg-card border border-border/50 rounded-2xl shadow-lg backdrop-blur-sm;
+  }
+  .auth-input-group {
+    @apply space-y-2 mb-5;
+  }
+
+  /* Leaflet Map Overrides */
+  .leaflet-container {
+    z-index: 10 !important;
+    font-family: inherit !important;
+  }
+  .leaflet-popup-content-wrapper {
+    background-color: hsl(var(--card)) !important;
+    color: hsl(var(--card-foreground)) !important;
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius) !important;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1) !important;
+  }
+  .leaflet-popup-tip {
+    background-color: hsl(var(--card)) !important;
+  }
+  .leaflet-popup-close-button {
+    color: hsl(var(--muted-foreground)) !important;
+  }
+  .leaflet-popup-close-button:hover {
+    color: hsl(var(--foreground)) !important;
+  }
+  .leaflet-control-zoom a {
+    background-color: hsl(var(--card)) !important;
+    color: hsl(var(--foreground)) !important;
+    border-color: hsl(var(--border)) !important;
+  }
+  .leaflet-control-zoom a:hover {
+    background-color: hsl(var(--muted)) !important;
+  }
+}

@@ -1,0 +1,19 @@
+## Pages
+- [- PhycoDatabase](/about-us): Learn about our mission, vision, and the team behind PhycoDatabase.
+- [- PhycoDatabase](/images/:id): No description available
+- [- PhycoDatabase`}](/algae/:id): No description available
+- [Contribute Data | PhycoDatabase](/contribute): Contribute algae occurrence data from Indonesia to PhycoDatabase. Learn about the submission steps, required information, review process, and data quality expectations.
+- [How to access our data? | PhycoDatabase](/how-to-access-our-data): Learn how to request a PhycoDatabase API key and access our taxonomy data through the PhycoDatabase API.
+- [Image List - PhycoDatabase](/images): Browse our collection of high-resolution algae photographs and field imagery in a detailed list view.
+- [Indonesian Endemics Report | PhycoDatabase](/statistics/indonesian-endemics-details): Detailed analysis and statistics of endemic algae species in Indonesia.
+- [Login | PhycoDatabase](/login): Sign in to your PhycoDatabase account to access administrative features and manage content.
+- [Manage Blog | PhycoDatabase](/manage-blog): No description available
+- [PhycoDatabase - Explore Indonesia's Algae Diversity](/): Discover the remarkable diversity of algae in Indonesia. Access comprehensive taxonomic data, habitat information, and local research.
+- [Records by Class Details | PhycoDatabase](/statistics/records-by-class-details): No description available
+- [Records by Island Details | PhycoDatabase](/statistics/records-by-island-details): No description available
+- [Records by Province Details | PhycoDatabase](/statistics/records-by-province-details): No description available
+- [Statistics & Insights | PhycoDatabase](/statistics): View comprehensive statistics and insights about algae distribution, taxonomy, and endemism across Indonesia.
+- [Support - PhycoDatabase](/support): Support exploratory research to document Indonesia
+- [Top Counties Details | PhycoDatabase](/statistics/top-counties-details): No description available
+- [Top Genera Details | PhycoDatabase](/statistics/top-genera-details): No description available
+- [Top Taxa Details | PhycoDatabase](/statistics/top-taxa-details): No description available
